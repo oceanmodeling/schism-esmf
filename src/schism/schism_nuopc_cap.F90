@@ -465,7 +465,7 @@ subroutine InitializeAdvertise(comp, importState, exportState, clock, rc)
   call NUOPC_Advertise(importState, "northward_wave_radiation_stress", rc=localrc)
 
   ! for coupling to NWM
-  call NUOPC_Advertise(importState, "inst_runoff_rate_lnd", rc=localrc)
+  call NUOPC_Advertise(importState, "inst_runoff_rate_rof", rc=localrc)
 
   !> The mesh information is usually not in CF standard and therefore needs
   !> to be added to the FieldDictionary before advertising
@@ -759,7 +759,7 @@ subroutine InitializeRealize(comp, importState, exportState, clock, rc)
 
   !> Hydrological model parameters like NWM
   call SCHISM_StateFieldCreateRealize(comp, state=importState, &
-    name="inst_runoff_rate_lnd", field=field, rc=localrc)
+    name="inst_runoff_rate_rof", field=field, rc=localrc)
   _SCHISM_LOG_AND_FINALIZE_ON_ERROR_(rc)
 
   !> The list of export states is declared in InitializeAdvertise
@@ -1398,7 +1398,7 @@ subroutine SCHISM_Import(comp, importState, clock, rc)
   _SCHISM_LOG_AND_FINALIZE_ON_ERROR_(rc)
 
   !> Volumetric flow rate, streamflow m3/s
-  call SCHISM_StateUpdate(importState, 'inst_runoff_rate_lnd', roff, &
+  call SCHISM_StateUpdate(importState, 'inst_runoff_rate_rof', roff, &
     isPtr=isDataPtr, rc=localrc)
   _SCHISM_LOG_AND_FINALIZE_ON_ERROR_(rc)
 
